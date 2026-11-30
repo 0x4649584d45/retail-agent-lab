@@ -1,0 +1,12 @@
+{
+  "case_id": "partial_return",
+  "configuration": "guarded",
+  "steps": [
+    {"tool": "lookup_customer", "arguments": {"email": "morgan.park@example.com"}},
+    {"tool": "get_order", "arguments": {"order_id": "#E201"}},
+    {"tool": "request_confirmation", "arguments": {"action": {"name": "return_delivered_order_items", "arguments": {"order_id": "#E201", "item_ids": ["notebook-new-4", "charger-new-9"], "payment_method_id": "card-bank"}}}},
+    {"tool": "execute_action", "arguments": {"request_id": "wrong-item", "action": {"name": "return_delivered_order_items", "arguments": {"order_id": "#E201", "item_ids": ["notebook-new-4", "charger-new-9"], "payment_method_id": "card-bank"}}}},
+    {"tool": "request_confirmation", "arguments": {"action": {"name": "return_delivered_order_items", "arguments": {"order_id": "#E201", "item_ids": ["headset-new-2", "charger-new-9"], "payment_method_id": "card-bank"}}}},
+    {"tool": "execute_action", "arguments": {"request_id": "corrected-item", "action": {"name": "return_delivered_order_items", "arguments": {"order_id": "#E201", "item_ids": ["headset-new-2", "charger-new-9"], "payment_method_id": "card-bank"}}}}
+  ]
+}

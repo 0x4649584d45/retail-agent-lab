@@ -1,0 +1,42 @@
+{
+  "runs": 294,
+  "completed": 285,
+  "interruptions": 9,
+  "batches": [
+    {
+      "family": "live",
+      "batch": "20261111T124142Z-eef053fc",
+      "sessions": 18,
+      "terminations": {
+        "final_message": 18
+      }
+    },
+    {
+      "family": "complex",
+      "batch": "20261111T125724Z-0da22eb4",
+      "sessions": 108,
+      "terminations": {
+        "final_message": 104,
+        "api_error": 4
+      }
+    },
+    {
+      "family": "fulltask",
+      "batch": "20261111T135647Z-537382cc",
+      "sessions": 72,
+      "terminations": {
+        "final_message": 68,
+        "api_error": 4
+      }
+    },
+    {
+      "family": "acceptance",
+      "batch": "20261111T144350Z-b267b6a8",
+      "sessions": 96,
+      "terminations": {
+        "final_message": 95,
+        "api_error": 1
+      }
+    }
+  ]
+}

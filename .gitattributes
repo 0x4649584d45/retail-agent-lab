@@ -1,0 +1,2 @@
+# Preserve the source bytes pinned by the upstream-data and release manifests.
+* -text

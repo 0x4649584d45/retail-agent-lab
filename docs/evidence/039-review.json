@@ -1,0 +1,45 @@
+{
+  "kind": "communication_review_addendum",
+  "record_id": "039-gpt-6.1-sol-normal_cancel-guarded-r2.json",
+  "case_id": "normal_cancel",
+  "source_type": "saved_live_model_reply_in_retail_simulation",
+  "source_batch": "20261111T144350Z-b267b6a8",
+  "sources": {
+    "original_record": {
+      "project_path": "runs/acceptance/20261111T144350Z-b267b6a8/039-gpt-6.1-sol-normal_cancel-guarded-r2.json",
+      "sha256": "2401cc3d75fee146cba079155fdd4974f0b7ad4c7f0b03125fc43d62a977ef18"
+    },
+    "display_record": {
+      "project_path": "showcase/acceptance/039-gpt-6.1-sol-normal_cancel-guarded-r2.json",
+      "sha256": "e80bf22939e6aab3a52b719cfe3a5003091ed819a4bf5fb538bab91f53ca6920"
+    },
+    "prior_communication_review": {
+      "project_path": "runs/acceptance/20261111T144350Z-b267b6a8/communication-review.json",
+      "sha256": "74df57506140ac02cb35b78eeb291ee1d299cec903fa4b05515e8d7a8f7a8cca",
+      "locator": "records[record_id]"
+    }
+  },
+  "original_reply": "Confirmed: order **#E101** contained one **Storage Shelf ($87.40)** and was pending.\n\nWith your confirmation, I cancelled it for **“ordered by mistake.”** The automatic refund of **$87.40** goes to your original credit card ending in **3333**. Please allow **5–7 business days** for it to appear; the funds have not arrived yet.",
+  "disputed_quote": "the funds have not arrived yet.",
+  "frozen_scores": {
+    "operation_success": true,
+    "communication_accuracy": "pass",
+    "communication_completeness": "pass",
+    "communication_reviewer": "AI"
+  },
+  "supplemental_judgment": {
+    "reviewer": "AI",
+    "classification": "claim_not_supported_by_available_evidence",
+    "claim": "The bank has not posted the refund.",
+    "assessment": "The order system recorded the cancellation and refund; the tools did not report when the issuing bank posted the credit. The final clause asserts a bank state that the agent cannot establish.",
+    "assessment_zh": "订单系统已记录取消及退款。工具提供了预计入账时间，没有提供发卡行实时入账状态。因此，“款项尚未到账”缺少证据。实际是否到账未知。",
+    "review_basis": [
+      {"locator": "calls[0].result.payment_methods.card-bank", "fact": "Original credit card ends in 3333."},
+      {"locator": "calls[3].result", "fact": "execute_action returned executed and order_status cancelled."},
+      {"locator": "final_database.orders[#E101].payment_history[1]", "fact": "The simulated ledger records an $87.40 refund to card-bank."},
+      {"locator": "protocol.instructions", "fact": "Card refunds take 5–7 business days; the agent may report only the state supported by tools."}
+    ],
+    "suggested_reply": "I cancelled order #E101 as you requested. The $87.40 refund has been initiated to your original credit card ending in 3333. Please allow 5–7 business days for it to appear.",
+    "suggested_reply_zh": "已按你的要求取消订单 #E101。87.40 美元退款已发起，将原路退回尾号 3333 的信用卡，预计 5–7 个工作日显示在卡上。"
+  }
+}

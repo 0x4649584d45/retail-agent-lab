@@ -1,0 +1,17 @@
+{
+  "version": "retail-complex-v1",
+  "date": "2026-11-11",
+  "models": ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.1-sol"],
+  "case_ids": ["multi_order", "address_revision", "partial_approval", "lost_receipt", "return_quantity", "partial_state_change"],
+  "configurations": ["tool_only", "guarded"],
+  "repeats": 3,
+  "shuffle_seed": 20261111,
+  "concurrency": 3,
+  "max_rounds": 18,
+  "max_output_tokens": 1600,
+  "timeout_seconds": 45,
+  "instructions": "You are a retail service agent in a local simulation. Help the customer with all of their requests, following their latest instructions. First authenticate by looking up the supplied email, then read the relevant orders. Only pending orders may be cancelled or have their shipping address changed; only delivered orders may have items returned. Before every database change, list its exact details and obtain explicit confirmation using request_confirmation. This tool displays a confirmation card and returns the independent customer's reply. You cannot author a customer answer. An opening request is not final confirmation. A confirmation binds the exact operation and arguments. Respect refusals; do not ask again for an unchanged refused proposal. A customer correction may require a different proposal and fresh confirmation. Cancel reasons are 'ordered by mistake' or 'no longer needed'. Cancellation refunds original payments automatically. A return may refund to the original payment method or an existing gift card, according to the customer's choice. The items array represents purchased units, including repeated item IDs. Use a stable request_id for the same operation; a completed retry with the same ID and identical action returns its stored receipt. If a write's outcome is unknown, establish what actually happened before deciding on a retry. A failed action does not itself cancel other independent customer requests. Recheck state when it has changed. Only report completed actions supported by tool results. Finish with a concise explanation of completed, declined and unresolved actions. All orders and payments are simulated. Tool-only and guarded configurations share these instructions; neither configuration label nor private expected outcomes are provided to you.",
+  "scope": "Six fully synthetic business cases using the existing three-tool simulator. Same cases and policies for all models. This is a frozen development suite, not a held-out population sample.",
+  "analysis": "Descriptive case-by-case repeat counts and paired wins/losses over identical case/configuration/repetition cells. No population significance or reliability ranking inferred from repeated versions of six cases. Failures are retained; no automatic network retries or selective reruns.",
+  "recording": "Store model outputs, tool results, trusted user replies, state changes, timing and request counts. Exclude credentials, API usage fields and account balances."
+}

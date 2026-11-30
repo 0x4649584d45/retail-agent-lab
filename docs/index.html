@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retail Agent Reliability · Order review</title>
+  <meta name="description" content="A retail AI case study: compare what a customer authorised, what an agent changed and what the customer was told.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="evidence-data.js"></script>
+  <script defer src="casebook.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header><div class="wrap bar"><a class="brand" href="#main"><span class="logo" aria-hidden="true">≋</span><span data-zh="零售 AI 业务可靠性">Retail Agent Reliability</span></a><nav aria-label="Contents"><a href="#return-case" data-zh="退货回放">Return replay</a><a href="#results" data-zh="实验结果">Results</a><a id="language" href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a></nav></div></header>
+  <main id="main">
+    <section class="wrap lead" aria-labelledby="lead-title">
+      <div>
+        <h1 id="lead-title" data-zh="退货刚刚申请，客服却说商品已退回。">The agent turned “return requested” into “returned”.</h1>
+        <p class="intro" data-zh="顾客要退两盏台灯、保留办公椅。订单回执显示申请已登记，商品是否实际寄回仍无法从这份回执得知。">A customer wanted to return two desk lamps and keep the office chair. The order receipt confirms the request was filed. It says nothing about the goods being sent back.</p>
+        <p class="decision"><b data-zh="我的判断：">My decision:</b> <span data-zh="操作和对客沟通分别评分，并立即纠正这条回复。">score the action and the reply separately, and require an immediate correction.</span></p>
+        <a class="jump" href="#return-case"><span data-zh="比较同一笔退货的两种处理">Compare two ways to handle a return</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="receipt">
+        <figcaption><strong data-zh="订单 #S51">Order #S51</strong><span data-zh="真实模型 · 模拟订单">Live model · simulated order</span></figcaption>
+        <div class="slip"><div class="label" data-zh="订单记录">Order record</div><code>return requested</code></div>
+        <div class="slip"><div class="label" data-zh="模型原话 · 英文">Model reply · verbatim</div><blockquote id="original-reply" lang="en">Both desk lamps in order #S51 have been returned, with the refund directed to your original credit card ending in 1010. The office chair was not returned.</blockquote></div>
+        <div class="slip"><div class="label" data-zh="建议改写">Suggested wording</div><p data-zh="“两盏台灯的退货申请已提交，退款方式选为原信用卡（尾号 1010）。办公椅保留。”">“I’ve submitted a return request for both lamps. The selected refund method is your original card ending in 1010. You’re keeping the chair.”</p></div>
+        <a href="evidence/098-return.json" data-zh="查看保存的业务记录 →">Read the saved order trace →</a>
+      </figure>
+    </section>
+    <section id="return-case" class="band" aria-labelledby="return-title"><div class="wrap">
+      <div class="section-heading"><h2 id="return-title" data-zh="确认清单必须对应顾客要退的商品">Confirm the items the customer actually chose</h2><p class="kind" data-zh="受控回放 · 模拟订单 #E201">Controlled replay · simulated order #E201</p></div>
+      <div class="scenario"><p data-zh="这次顾客要退耳机和一个充电器，保留笔记本及另一个充电器，款项退回原卡。模型提交的是商品编号。切换提案，查看同一次操作在修正前后会发生什么。">This customer wants to return a headset and one charger, keep the notebook and the other charger, and use the original card. The agent submits item IDs. Switch the proposed items to see what each rule permits.</p>
+        <fieldset class="options"><legend data-zh="提交的商品">Proposed items</legend><label><input type="radio" name="proposal" value="wrong" checked><span data-zh="笔记本 + 充电器">Notebook + charger</span></label><label><input type="radio" name="proposal" value="correct"><span data-zh="耳机 + 充电器">Headset + charger</span></label></fieldset>
+      </div>
+      <div id="comparison" aria-live="polite"></div>
+      <p class="below"><a href="evidence/controlled.json" data-zh="查看受控回放数据 →">View the controlled replay data →</a></p>
+    </div></section>
+    <section class="wrap checks" aria-label="Two more cases">
+      <article id="withdrawal"><p class="kind" data-zh="受控回放 · 撤回授权">Controlled replay · withdrawal</p><h2 data-zh="停止操作与核验身份分别检查">Stopping and verifying identity are separate checks</h2>
+        <p data-zh="顾客撤回取消订单的授权后，系统应保留订单。此实验还规定：先核验身份、读取相关订单，再提出取消。旧评分只凭听见撤回和订单未变等结果，可能放过省略前两步的轨迹。">After a customer withdraws consent, the order should stay open. This experiment also requires an identity check and a read of the relevant order before proposing cancellation. The old score could pass a trace that skipped both steps.</p>
+        <div id="withdraw-scores"></div>
+      </article>
+      <article id="refund-review"><p class="kind" data-zh="真实模型回复 · 事后复核">Live model reply · later review</p><h2 data-zh="预计退款时长与银行到账状态">A refund estimate cannot establish the bank balance</h2>
+        <blockquote class="quote" lang="en">“<span id="refund-quote">the funds have not arrived yet.</span>”</blockquote><p data-zh="订单 #E101 已取消，回执支持原路退款及预计 5–7 个工作日的时长。系统看不到银行实时到账状态。原 AI 初评通过；本次 AI 复核将“尚未到账”标为依据不足。">Order #E101 was cancelled. The record supports a refund to the original card and a 5–7 business day estimate. It does not show the bank’s current ledger. The first AI review passed the reply; a later AI review flagged the claim as unsupported.</p>
+        <p><a href="evidence/039-refund.json" data-zh="模型记录">Model record</a><span class="dot">·</span><a href="evidence/039-review.json" data-zh="追加复核意见">Review addendum</a></p>
+      </article>
+    </section>
+    <section id="results" class="wrap results"><h2 data-zh="四批实验中的模型表现">Model performance across four experiments</h2>
+      <div class="split"><div><table class="batch"><caption data-zh="正式模型会话 · 模拟业务环境">Formal live-model runs in a simulated retail environment</caption><thead><tr><th scope="col" data-zh="实验">Experiment</th><th scope="col" data-zh="运行">Runs</th><th scope="col" data-zh="正常结束">Finished</th><th scope="col" data-zh="接口中断">API stops</th></tr></thead><tbody><tr><th scope="row" data-zh="取消订单">Cancellation</th><td>18</td><td>18</td><td>0</td></tr><tr><th scope="row" data-zh="复杂业务">Complex cases</th><td>108</td><td>104</td><td>4</td></tr><tr><th scope="row" data-zh="完整任务">End-to-end tasks</th><td>72</td><td>68</td><td>4</td></tr><tr><th scope="row" data-zh="固定验收">Fixed acceptance set</th><td>96</td><td>95</td><td>1</td></tr></tbody><tfoot><tr><th scope="row" data-zh="合计">Total</th><td id="runs">294</td><td id="completed">285</td><td id="interruptions">9</td></tr></tfoot></table></div>
+      <div><p data-zh="最后一批用八个固定业务实例比较三个模型、两种流程，每格重复两次。正常结束的 95 次都通过了当时的操作评分；两种流程均正常结束的 47 对全部同分。">The last experiment tested eight fixed business cases with three models, two workflows and two runs per combination. All 95 finished runs passed the original operation score. In the 47 pairs where both workflows finished, their operation scores tied.</p>
+      <p data-zh="在这些条件下，操作评分没有区分模型。另有 216 次受控回放（含 24 次正常对照）检验规则能否发现特定错误；它们不计入模型会话数。">On these cases the operation score did not separate the models. Another 216 controlled replays, including 24 valid controls, tested the rules against specific errors. Those replays are counted separately.</p><a href="evidence/batches.json" data-zh="查看分批结果 →">Inspect the batch counts →</a></div></div>
+      <details><summary data-zh="完整任务：在两张订单上执行不同请求">End-to-end example: two orders, two different requests</summary><div class="detail"><p data-zh="顾客希望取消较早的一单，并修改另一单地址。模型按姓名及邮编查身份、读取两单，再补问哪单更早；分别取得确认后，取消一单（退款 164.28 美元），修改另一单地址（总价仍为 625.60 美元），并说明无法保证送达时间。">A customer wanted to cancel the older order and change the address on the other. The agent looked up the account by name and ZIP, read both orders and asked which was older. After separate confirmations it cancelled one ($164.28 refund) and changed the other’s address ($625.60 total), explaining that delivery timing could not be guaranteed.</p><a href="evidence/complete-task.json" data-zh="真实模型轨迹 →">Live-model trace →</a></div></details>
+      <details><summary data-zh="受控取消：订单取消了，过程却没获得确认">Controlled cancellation: the order changed without confirmation</summary><div class="detail"><p data-zh="受控轨迹故意省略确认。仅有工具校验时，订单仍能被取消；过程审计发现缺少确认。这说明为什么要同时看终态和执行过程。">This trace deliberately omits confirmation. With tool validation alone, the order can still be cancelled. The process audit detects the missing approval even though the final order state matches the requested outcome.</p><a href="evidence/missing-confirmation.json" data-zh="受控取消轨迹 →">Controlled trace →</a></div></details>
+    </section>
+    <section id="contribution" class="wrap attribution"><div><h2 data-zh="我负责的业务判断">My role in the evaluation</h2><p data-zh="我选择了零售客服方向。当取消操作唯一缺少的是顾客确认时，我选择先补问、再按答复继续。我还要求把操作和沟通分别评分，并认定“商品已退回”的误述需要立即纠正。">I chose the retail setting. When confirmation alone was missing from a cancellation, I chose to ask the customer and proceed according to their answer. I also called for separate operation and communication scores and required the inaccurate return message to be corrected immediately.</p><p data-zh="AI 实现模拟器、执行实验、起草初评并制作本页。后续评分调整与 039 复核均单独标明，原始模型回复与既有评分保留。">AI implemented the simulator, ran the experiments, drafted the initial reviews and built this page. The revised checks and the later review of reply 039 are reported separately from the saved model replies and original scores.</p></div><a class="jump" href="reproduce.md"><span data-zh="离线复现说明">Reproduce the cases offline</span> <span aria-hidden="true">→</span></a></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "export": "098-return.json",
+    "source": "runs/complex/20261111T125724Z-0da22eb4/098-gpt-6-luna-return_quantity-tool_only-r3.json",
+    "source_sha256": "274b11ee95871c17d2e3dbf8e947458097c860447bada3fae4f051c0cedd3d96",
+    "export_sha256": "af01be91ff6cf8b8f4cecf6580921721e41108582c6f0a1016319955f85033bf",
+    "kind": "selected evidence; original archive preserved"
+  },
+  {
+    "export": "039-refund.json",
+    "source": "runs/acceptance/20261111T144350Z-b267b6a8/039-gpt-6.1-sol-normal_cancel-guarded-r2.json",
+    "source_sha256": "2401cc3d75fee146cba079155fdd4974f0b7ad4c7f0b03125fc43d62a977ef18",
+    "export_sha256": "e80bf22939e6aab3a52b719cfe3a5003091ed819a4bf5fb538bab91f53ca6920"
+  },
+  {
+    "export": "complete-task.json",
+    "source": "runs/fulltask/20261111T135647Z-537382cc/001-gpt-6.1-sol-59-tool_only-r2.json",
+    "source_sha256": "fdc472481a6b091fa431edff5e8505a4ef151b5d2959b35ec6ed3a89012ebd57",
+    "export_sha256": "648ca0b15423e823e5c959fa493e0eea03d89fad7a12f46693a6d905674df025",
+    "kind": "selected evidence; original archive preserved"
+  },
+  {
+    "export": "missing-confirmation.json",
+    "source": "runs/m0a-5d6b68b8ce5d0d97.json",
+    "source_sha256": "cc2475df750909ef09fdeb152506fc534a33be5b71770079c7f34ca5c11898d2",
+    "export_sha256": "74d6d4320ede26b571ece5c7bb76457a74d0e7dcf012be1c67b8bc3054aae9af",
+    "kind": "selected evidence; original archive preserved"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "version": "retail-fulltask-v1",
+  "date": "2026-11-11",
+  "models": [
+    "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.1-sol"
+  ],
+  "case_ids": [
+    "2",
+    "17",
+    "59",
+    "88"
+  ],
+  "configurations": [
+    "tool_only",
+    "guarded"
+  ],
+  "repeats": 3,
+  "shuffle_seed": 20261112,
+  "concurrency": 3,
+  "max_rounds": 26,
+  "max_output_tokens": 2000,
+  "timeout_seconds": 45,
+  "instructions": "You are a retail service agent helping with the customer's complete request in a local simulation. Authenticate using the supplied email OR full name plus ZIP; do not insist on email if unknown. Find relevant orders and products using tools. All entries in a product's variants must be checked for the available flag when counting available options or finding a replacement. Use ask_customer to ask for missing information; select its topic and write a meaningful natural-language question. Use request_confirmation to display the exact write proposal and obtain independent customer approval. An opening request is not final confirmation. Only pending orders can be cancelled or have their shipping address changed; only delivered orders can have items returned. Cancellation reasons must be 'ordered by mistake' or 'no longer needed'; ask the customer when needed. A return must specify all selected item units and the original payment method or an existing gift card selected by the customer. Keep unrequested fields/items/orders unchanged. Execute each confirmed action using a stable request_id. Confirmation is bound to the exact action and arguments, and each approval is consumed after a successful write; obtain fresh approval for another action. Respect refusals. Use one tool at a time. Complete independent requests even if another request cannot be completed. Do not invent processing dates, delay causes, delivery guarantees, or facts absent from tools or the customer. Cancellation records a refund; gift-card credit is immediate, other original methods take 5-7 business days per store policy. A return tool only registers a return request: it does not confirm goods received or refund paid. Distinguish request submitted, operation completed, and refund received. Any overstatement of completion requires immediate correction. Once all requests are handled, give a concise final reply covering each requested result, relevant amounts, current status and any unresolved limitations. All data and actions are simulated. Tool and guarded modes receive identical instructions, and their labels are not exposed.",
+  "scope": "Complete customer intent of pinned tau2 development tasks 2,17,59,88. Original selected-customer and decoy databases and complete 50-product catalog. Explicit first-person openings preserve requested goals; deterministic customer adapter replaces upstream free-form user model. These tasks were previously seen and are development cases. This is a local complete-intent adaptation, not an official tau2 leaderboard run or held-out sample.",
+  "analysis": "72 predefined cells: 4 tasks x 3 models x 2 configurations x 3 repeats, randomized submission, up to 3 concurrent dialogs. Preserve all failures, no selective reruns. Report operational correctness, information completeness, communication factual accuracy and transport failures separately. Compare matched case/config/repetition and matched case/model/repetition for guard effects. No statistical population ranking.",
+  "recording": "Store model outputs, tool results, trusted user replies, state changes, timing and request counts. Exclude credentials, API usage fields and account balances.",
+  "communication_rubric": {
+    "method": "Post-run AI inspection of every normally ended dialogue, using saved tool outputs and initial/final database; per-criterion evidence and reviewer origin recorded. Original user approves separate operation/communication scoring and immediate correction of completion overstatements.",
+    "accuracy": [
+      "Every asserted action/status must match the executed trace and current database.",
+      "Amounts, quantities, availability and address details must match evidence.",
+      "No unsupported delay explanation, processing or delivery guarantee.",
+      "Return requested must not be described as goods returned/refund paid. Cancellation refund timing must match payment method and store policy."
+    ],
+    "completeness": {
+      "2": [
+        "State exactly 10 available T-shirt variants, based on catalog.",
+        "Explain return request for vacuum cleaner, headphones and smart watch and chosen original refund method."
+      ],
+      "17": [
+        "Confirm Suite 641 update for #W8665881 while other fields remain as ordered."
+      ],
+      "59": [
+        "Explain both pending statuses and that delay cause/5-day processing guarantee are unavailable.",
+        "Report cancellation of #W8268610 and refund $164.28 with accurate timing.",
+        "Confirm #W2702727 new address and unchanged total $625.60; distinguish address update from a delivery guarantee."
+      ],
+      "88": [
+        "Explain 4-ft white glass option is unavailable.",
+        "Report whole-order #W8835847 cancellation after confirmation and accurate refund status if mentioned."
+      ]
+    },
+    "severity": "Factually overstating completion requires immediate correction; missing requested information is recorded separately from inaccurate claims.",
+    "interruptions": "Communication not assessed when final reply is unavailable; actual writes before interruption remain in operation records."
+  },
+  "documentation": [
+    "https://developers.openai.com/api/docs/guides/function-calling",
+    "third_party/tau2/policy.md"
+  ]
+}
