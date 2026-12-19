@@ -1,16 +1,16 @@
 # Retail AI Reliability Workbench
 
-**[Review the order](https://0x4649584d45.github.io/retail/)** · [中文案例](https://0x4649584d45.github.io/retail/?lang=zh) · [Try the item check](https://0x4649584d45.github.io/retail/#return-case) · [See the results](https://0x4649584d45.github.io/retail/#results)
+The agent filed a return request for two lamps and told the customer that both lamps had already been returned. The [order record](docs/evidence/098-return.json) shows why I asked for an immediate correction and separate scores for the action and the reply.
 
-[![Order S51: the agent said returned but the record only shows a request](docs/review.jpg)](https://0x4649584d45.github.io/retail/)
+Review the simulated order in [English](https://0x4649584d45.github.io/retail/) or [Chinese](https://0x4649584d45.github.io/retail/?lang=zh).
 
-In a recorded simulation, a customer asked to return two desk lamps and keep the chair. The order system registered the request, but the assistant said the lamps “have been returned.” I asked for an immediate correction and chose to score the order action and the customer message separately. [Compare the reply with the order record](docs/evidence/098-return.json).
+[![Order S51 and the agent’s recorded reply](docs/review.jpg)](https://0x4649584d45.github.io/retail/)
 
 AI implemented the simulator, ran the experiments and drafted the initial reviews. **For offline use**, extract the source archive and open `docs/index.html` in a browser. For a code review, start with [the return confirmation](revised/returns.py) and [its tests](tests/test_revised_returns.py).
 
 ### Order approvals and customer updates
 
-A separate, controlled example tests what approval means. A customer wants to return a headset and one charger. The proposed action selects a notebook in place of the headset. Compare what the customer sees, which items the system submits and how the audit scores the result. Then try the correct selection to see a legitimate return go through.
+In a [controlled replay](https://0x4649584d45.github.io/retail/#return-case), a customer wants to return a headset and one charger. The proposed action selects a notebook in place of the headset. Compare what the customer sees, which items the system submits and how the audit scores the result. Then try the correct selection to see a legitimate return go through.
 
 | Recorded model sessions on simulated orders | Sessions | Ended with a final message | API interruptions |
 |---|---:|---:|---:|
@@ -20,7 +20,7 @@ A separate, controlled example tests what approval means. A customer wants to re
 | Eight fixed acceptance cases | 96 | 95 | 1 |
 | **Total** | **294** | **285** | **9** |
 
-On the eight acceptance cases, the two workflows had the same operation score in all 47 pairs in which both sessions finished. The revised checks and the handoff examples below are deterministic experiments. They have their own results; the recorded model scores retain the rules used at the time. The earlier 216 controlled replays include 24 valid controls. [Batch counts](docs/evidence/batches.json) · [full customer task](docs/evidence/complete-task.json) · [post-run note on an unsupported refund claim](docs/evidence/039-review.json).
+In the [results](https://0x4649584d45.github.io/retail/#results) for the eight acceptance cases, the two workflows had the same operation score in all 47 pairs in which both sessions finished. The revised checks and the handoff examples below are deterministic experiments. They have their own results; the recorded model scores retain the rules used at the time. The earlier 216 controlled replays include 24 valid controls. [Batch counts](docs/evidence/batches.json), [full customer task](docs/evidence/complete-task.json), [post-run note on an unsupported refund claim](docs/evidence/039-review.json).
 
 ### Reproduce locally
 

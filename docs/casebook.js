@@ -18,7 +18,7 @@
   window.addEventListener("hashchange", setLanguageHref);
   if (zh) {
     document.documentElement.lang = "zh-CN";
-    document.title = "零售 AI 业务可靠性 · 订单验收";
+    document.title = "零售 AI 客服评测";
     document.querySelectorAll("[data-zh]").forEach(el => el.textContent = el.dataset.zh);
     switchLanguage.textContent = "English";
     switchLanguage.lang = switchLanguage.hreflang = "en";
@@ -52,7 +52,7 @@
   const summary = s => {
     if (!s) return t("No itemised confirmation shown", "没有展示逐项确认清单");
     const destination = zh ? s.destination.replace(/^card ending /, "原卡尾号 ") : s.destination;
-    return quantity(s.items) + " · $" + s.amount_usd + " · " + destination;
+    return [quantity(s.items), "$" + s.amount_usd, destination].join(zh ? "，" : ", ");
   };
   const pass = b => b ? t("Pass", "通过") : t("Fail", "未通过");
   const row = (label, value) => {
