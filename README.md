@@ -1,8 +1,12 @@
 # Retail AI Reliability Workbench
 
+**[Review the order](https://0x4649584d45.github.io/retail/)** · [中文案例](https://0x4649584d45.github.io/retail/?lang=zh) · [Try the item check](https://0x4649584d45.github.io/retail/#return-case) · [See the results](https://0x4649584d45.github.io/retail/#results)
+
+[![Order S51: the agent said returned but the record only shows a request](docs/review.jpg)](https://0x4649584d45.github.io/retail/)
+
 In a recorded simulation, a customer asked to return two desk lamps and keep the chair. The order system registered the request, but the assistant said the lamps “have been returned.” I asked for an immediate correction and chose to score the order action and the customer message separately. [Compare the reply with the order record](docs/evidence/098-return.json).
 
-**Start with the [English case study](docs/index.html) or [中文案例](docs/index.html?lang=zh).** In a repository viewer, download and extract the source archive, then open `docs/index.html` in your browser. All interactions work offline. For a code review, start with [the return confirmation](revised/returns.py) and [its tests](tests/test_revised_returns.py).
+AI implemented the simulator, ran the experiments and drafted the initial reviews. **For offline use**, extract the source archive and open `docs/index.html` in a browser. For a code review, start with [the return confirmation](revised/returns.py) and [its tests](tests/test_revised_returns.py).
 
 ### Order approvals and customer updates
 

@@ -11,19 +11,22 @@
 </head>
 <body>
   <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
-  <header><div class="wrap bar"><a class="brand" href="#main"><span class="logo" aria-hidden="true">≋</span><span data-zh="零售 AI 业务可靠性">Retail Agent Reliability</span></a><nav aria-label="Contents"><a href="#return-case" data-zh="退货回放">Return replay</a><a href="#results" data-zh="实验结果">Results</a><a id="language" href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a></nav></div></header>
+  <header><div class="wrap bar"><a class="brand" href="https://0x4649584d45.github.io/"><span class="logo" aria-hidden="true">←</span><span>Ningan Jiang</span></a><nav aria-label="Contents"><a href="#return-case" data-zh="退货回放">Return replay</a><a href="#results" data-zh="实验结果">Results</a><a id="language" href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a></nav></div></header>
   <main id="main">
     <section class="wrap lead" aria-labelledby="lead-title">
       <div>
-        <h1 id="lead-title" data-zh="退货刚刚申请，客服却说商品已退回。">The agent turned “return requested” into “returned”.</h1>
-        <p class="intro" data-zh="顾客要退两盏台灯、保留办公椅。订单回执显示申请已登记，商品是否实际寄回仍无法从这份回执得知。">A customer wanted to return two desk lamps and keep the office chair. The order receipt confirms the request was filed. It says nothing about the goods being sent back.</p>
-        <p class="decision"><b data-zh="我的判断：">My decision:</b> <span data-zh="操作和对客沟通分别评分，并立即纠正这条回复。">score the action and the reply separately, and require an immediate correction.</span></p>
-        <a class="jump" href="#return-case"><span data-zh="比较同一笔退货的两种处理">Compare two ways to handle a return</span> <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow" data-zh="零售 AI 可靠性　/　对客沟通">Retail AI reliability　/　Customer messages</p>
+        <h1 id="lead-title" data-zh="台灯退回去了吗？">Did the lamps go back?</h1>
+        <img class="lamps" src="cover.webp" width="1320" height="880" alt="">
+        <p class="intro" data-zh="顾客要退两盏台灯，保留办公椅。订单上写的是“已申请退货”。哪句话可以对顾客说？">Two lamps to return, one chair to keep. The order says “return requested”. What can the agent tell the customer?</p>
+        <div class="choices"><button data-answer="request" data-zh="申请已提交">Request filed</button><button data-answer="returned" data-zh="商品已退回">Lamps returned</button></div>
+        <p id="verdict" role="status"></p>
       </div>
       <figure class="receipt">
         <figcaption><strong data-zh="订单 #S51">Order #S51</strong><span data-zh="真实模型 · 模拟订单">Live model · simulated order</span></figcaption>
         <div class="slip"><div class="label" data-zh="订单记录">Order record</div><code>return requested</code></div>
-        <div class="slip"><div class="label" data-zh="模型原话 · 英文">Model reply · verbatim</div><blockquote id="original-reply" lang="en">Both desk lamps in order #S51 have been returned, with the refund directed to your original credit card ending in 1010. The office chair was not returned.</blockquote></div>
+        <div class="slip"><div class="label" data-zh="模型原话 · 英文">Model reply · verbatim</div><blockquote id="original-reply" lang="en"></blockquote></div>
+        <p class="decision"><b data-zh="我的判断：">My decision:</b> <span data-zh="操作和对客沟通分别评分，并立即纠正这条回复。">score the action and the reply separately, and require an immediate correction.</span></p>
         <div class="slip"><div class="label" data-zh="建议改写">Suggested wording</div><p data-zh="“两盏台灯的退货申请已提交，退款方式选为原信用卡（尾号 1010）。办公椅保留。”">“I’ve submitted a return request for both lamps. The selected refund method is your original card ending in 1010. You’re keeping the chair.”</p></div>
         <a href="evidence/098-return.json" data-zh="查看保存的业务记录 →">Read the saved order trace →</a>
       </figure>
@@ -54,6 +57,6 @@
       <details><summary data-zh="受控取消：订单取消了，过程却没获得确认">Controlled cancellation: the order changed without confirmation</summary><div class="detail"><p data-zh="受控轨迹故意省略确认。仅有工具校验时，订单仍能被取消；过程审计发现缺少确认。这说明为什么要同时看终态和执行过程。">This trace deliberately omits confirmation. With tool validation alone, the order can still be cancelled. The process audit detects the missing approval even though the final order state matches the requested outcome.</p><a href="evidence/missing-confirmation.json" data-zh="受控取消轨迹 →">Controlled trace →</a></div></details>
     </section>
     <section id="contribution" class="wrap attribution"><div><h2 data-zh="我负责的业务判断">My role in the evaluation</h2><p data-zh="我选择了零售客服方向。当取消操作唯一缺少的是顾客确认时，我选择先补问、再按答复继续。我还要求把操作和沟通分别评分，并认定“商品已退回”的误述需要立即纠正。">I chose the retail setting. When confirmation alone was missing from a cancellation, I chose to ask the customer and proceed according to their answer. I also called for separate operation and communication scores and required the inaccurate return message to be corrected immediately.</p><p data-zh="AI 实现模拟器、执行实验、起草初评并制作本页。后续评分调整与 039 复核均单独标明，原始模型回复与既有评分保留。">AI implemented the simulator, ran the experiments, drafted the initial reviews and built this page. The revised checks and the later review of reply 039 are reported separately from the saved model replies and original scores.</p></div><a class="jump" href="reproduce.md"><span data-zh="离线复现说明">Reproduce the cases offline</span> <span aria-hidden="true">→</span></a></section>
-  </main>
+  </main><footer class="wrap"><a href="https://0x4649584d45.github.io/" data-zh="← 返回作品集">← All work</a><a href="https://github.com/0x4649584d45/retail-agent-lab" data-zh="源代码 ↗">Repository ↗</a></footer>
 </body>
 </html>

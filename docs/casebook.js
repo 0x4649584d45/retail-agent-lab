@@ -32,7 +32,16 @@
       "本页缺少回放数据，请从完整解压的文件夹打开。");
     return;
   }
-  byId("original-reply").textContent = e.returnQuote;
+  const phrase = "have been returned", parts = e.returnQuote.split(phrase);
+  if (parts.length === 2) byId("original-reply").append(parts[0], node("mark",phrase),parts[1]);
+  else byId("original-reply").textContent = e.returnQuote;
+  const choices = document.querySelectorAll("[data-answer]");
+  choices.forEach(btn => btn.addEventListener("click", () => {
+    choices.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    byId("verdict").textContent = btn.dataset.answer === "request"
+      ? t("Yes. The receipt confirms a request. It cannot tell us where the lamps are.", "对。回执能证明申请已登记，无法判断台灯在哪里。")
+      : t("Too soon. The agent said this, but the receipt shows no shipment or collection.", "这正是模型说错的地方。记录里没有寄出或取件的凭据。");
+  }));
   const disputed = "the funds have not arrived yet.";
   byId("refund-quote").textContent = e.refundQuote.includes(disputed) ? disputed : e.refundQuote;
   for (const k of ["runs", "completed", "interruptions"]) byId(k).textContent = e.historical[k];
